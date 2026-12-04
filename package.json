@@ -1,0 +1,9 @@
+{
+  "name": "unnamedpetals",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Unnamed Petals by Amritha: shop and admin",
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}

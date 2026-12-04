@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/p/:id/image",
+      "destination": "/api/p?id=:id&img=1"
+    },
+    {
+      "source": "/p/:id",
+      "destination": "/api/p?id=:id"
+    }
+  ],
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "products.js"
+    }
+  },
+  "regions": [
+    "bom1"
+  ]
+}

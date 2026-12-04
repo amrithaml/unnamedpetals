@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unnamed Petals — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <div><div class="eyebrow">Shop admin</div><h2>Owner sign-in</h2></div>
+    <div class="field"><label for="pw">Passcode</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <p id="pw-error" class="error" role="alert" hidden>That passcode isn't right.</p>
+    <div class="row"><button type="submit" class="btn solid">Sign in</button></div>
+  </form>
+</div>
+
+<div id="console" class="console" hidden>
+  <header class="top">
+    <div><div class="eyebrow">Shop admin</div><div class="serif title">Products</div></div>
+    <div class="row">
+      <a class="btn outline" href="index.html" target="_blank" rel="noopener">View shop</a>
+      <button class="btn outline" id="signout" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <div class="cols">
+    <form id="form" class="panel form" novalidate>
+      <h2 id="form-title">Add a product</h2>
+      <div class="field"><label for="f-name">Product name</label><input id="f-name" type="text" autocomplete="off"></div>
+      <div class="field"><label for="f-cat">Category</label><input id="f-cat" type="text" list="cat-list" autocomplete="off">
+        <datalist id="cat-list"><option value="bouquet"></option><option value="ornament"></option><option value="customised gifts"></option><option value="plush"></option></datalist></div>
+      <div class="two">
+        <div class="field"><label for="f-price">Price (₹)</label><input id="f-price" type="number" min="0" inputmode="numeric"></div>
+        <div class="field"><label for="f-disc">Discount (%)</label><input id="f-disc" type="number" min="0" max="95" inputmode="numeric"></div>
+      </div>
+      <div class="after">Price after discount: <span class="serif" id="after">—</span></div>
+      <div class="field"><label for="f-desc">Description</label><textarea id="f-desc" rows="4"></textarea></div>
+      <div class="field"><label for="f-img">Photos (<span id="img-count">0</span> of 5)</label>
+        <input id="f-img" type="file" accept="image/*" multiple>
+        <div id="f-imgs" class="chips"></div></div>
+      <div class="field"><label for="f-video">Video (1 video file)</label>
+        <input id="f-video" type="file" accept="video/*">
+        <div id="f-video-row" class="vrow" hidden><span id="f-video-name"></span><button type="button" id="f-video-rm" class="btn tiny danger">Remove</button></div></div>
+      <p id="notice" class="error" role="alert" hidden></p>
+      <div class="row"><button type="submit" class="btn solid" id="save">Add product</button><button type="button" class="btn outline" id="cancel" hidden>Cancel</button></div>
+    </form>
+
+    <div class="list-col">
+      <div id="import-box" class="panel import" hidden>
+        <p id="import-text"></p>
+        <div class="row"><button type="button" class="btn solid small" id="import-go">Import them</button><button type="button" class="btn outline small" id="import-skip">Not now</button></div>
+        <p id="import-status" class="note" role="status" hidden></p>
+      </div>
+      <div id="preview" class="panel preview" hidden></div>
+      <p id="status" class="note" role="status" hidden></p>
+      <div id="count" class="count"></div>
+      <div id="rows"></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="eyebrow">Shop page</div>
+    <h2 class="serif sec-title">Our happy customers</h2>
+    <div class="cols">
+      <div class="panel form">
+        <div class="field"><label for="t-img">Add photos</label><input id="t-img" type="file" accept="image/*" multiple></div>
+        <div class="field"><label for="t-video">Add videos (video files)</label><input id="t-video" type="file" accept="video/*" multiple></div>
+        <p id="tm-notice" class="error" role="alert" hidden></p>
+      </div>
+      <div class="list-col">
+        <div id="tm-count" class="count"></div>
+        <div id="tms" class="tms"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">Going live</div>
+    <h2 class="serif sec-title">Everything saves online</h2>
+    <div class="panel publish">
+      <p>Anything you add, change or delete here is saved to the shop's online storage and shows on every phone and computer within a few seconds. There's nothing to download or publish.</p>
+      <p id="starter-note" class="muted" hidden>The products below are the starter examples. They're saved online as soon as you make your first change.</p>
+    </div>
+  </section>
+</div>
+
+<script src="products.js"></script>
+<script src="store.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
